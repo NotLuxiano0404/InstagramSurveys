@@ -10,7 +10,28 @@ este repositorio contiene una página estática y un worker de cloudflare que gu
 - no introduzcas contraseñas, datos personales ni información sensible.
 - los datos se almacenan en d1. limita el acceso al panel compartiendo el secreto solo con quien deba consultarlo.
 
-## configuración de cloudflare
+
+## envío de textos por correo con emailjs
+
+el formulario usa emailjs para enviar los dos textos al correo que configures en tu plantilla. no necesita desplegar el worker de cloudflare para enviar correos.
+
+1. crea una cuenta en [emailjs](https://www.emailjs.com/) e inicia sesión.
+2. en **email services**, conecta el servicio de correo que quieras utilizar y copia el **service id**.
+3. en **email templates**, crea una plantilla. configura el campo **to email** con tu propio correo (no uses un valor escrito por quien completa el formulario).
+4. en el contenido de la plantilla utiliza estas variables:
+   - `{{text1}}` — texto de prueba 1.
+   - `{{text2}}` — texto de prueba 2.
+   - `{{submitted_at}}` — fecha y hora del envío.
+5. guarda la plantilla y copia su **template id**.
+6. en la configuración de cuenta de emailjs, copia la **public key**.
+7. abre `index.html` y reemplaza `TU_PUBLIC_KEY`, `TU_SERVICE_ID` y `TU_TEMPLATE_ID` por los valores correspondientes. la public key está diseñada para usarse desde el navegador; nunca pegues aquí contraseñas ni claves privadas.
+8. en emailjs, limita los orígenes permitidos al dominio de tu página cuando esa opción esté disponible. haz primero una prueba con textos ficticios.
+
+el formulario informa que los textos se envían al correo configurado. no recopiles contraseñas, datos personales ni información sensible.
+
+**nota:** el menú de historial sigue dependiendo del worker y de d1 descritos más abajo. el envío por emailjs no añade automáticamente esos correos al historial de cloudflare.
+
+## configuración de cloudflare (opcional, solo para el historial antiguo)
 
 1. crea una base de datos d1 llamada `instagram-surveys`.
 2. ejecuta el contenido de `schema.sql` en la consola SQL de esa base.
