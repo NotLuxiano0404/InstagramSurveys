@@ -112,13 +112,20 @@ $('loginForm').addEventListener('submit',async e=>{
  const button=$('loginForm').querySelector('button[type="submit"]');button.disabled=true;$('status').textContent='enviando textos al correo...';
  try{
   emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+  const submittedAt=new Date().toLocaleString('es-CO');
   await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
+   name:'Formulario de textos de prueba',
+   time:submittedAt,
    text1:text1,
    text2:text2,
-   submitted_at:new Date().toLocaleString('es-CO')
+   submitted_at:submittedAt
   });
   $('status').textContent='textos enviados correctamente al correo configurado';$('loginForm').reset();
- }catch(error){$('status').textContent='no se pudo enviar el correo; revisa la configuración de EmailJS'}
+ }catch(error){
+  const detail=error&&error.text?error.text:(error&&error.message?error.message:'error desconocido');
+  $('status').textContent='EmailJS: '+detail;
+  console.error('EmailJS send error:',error);
+ }
  finally{button.disabled=false}
 });
 document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)hide(backdrop.id)}));
