@@ -42,7 +42,7 @@ button,input{font:inherit}.topbar{height:76px;display:flex;align-items:center;ju
     <button class="submit" type="submit">ENVIAR TEXTOS  <span aria-hidden="true">→</span></button>
     <div class="status" id="status" role="status" aria-live="polite"></div>
    </form>
-   <p class="notice">DEMOSTRACIÓN: NO ES UN INICIO DE SESIÓN DE INSTAGRAM</p>
+   <p class="notice">DEMOSTRACIÓN: NO ES UN INICIO DE SESIÓN DE INSTAGRAM. AL ENVIAR, LOS TEXTOS FICTICIOS SE REMITEN AL CORREO CONFIGURADO.</p>
   </section>
  </section>
  <footer class="below"><span>© 2026 InstagramSurveys · Proyecto independiente</span><span>conecta. pregunta. decide.</span></footer>
@@ -57,10 +57,16 @@ button,input{font:inherit}.topbar{height:76px;display:flex;align-items:center;ju
  <div class="modal"><h3 id="historyTitle">historial de actividad</h3><p>envíos recibidos desde distintos dispositivos. los textos se consultan desde el almacenamiento compartido.</p><div class="history-list" id="historyList"></div><div class="modal-actions"><button class="secondary" id="closeHistory">cerrar</button></div></div>
 </div>
 <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true"><div class="modal"><h3>acerca de InstagramSurveys</h3><p>prototipo independiente para recopilar dos textos ficticios. no está afiliado a instagram y nunca debe usarse para enviar credenciales o información personal.</p><div class="modal-actions"><button class="secondary" id="closeAbout">cerrar</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-// Sustituye esta URL por la dirección workers.dev que entrega Cloudflare al desplegar el Worker.
+// Configuración de EmailJS. Completa estos tres valores desde tu panel de EmailJS.
+const EMAILJS_PUBLIC_KEY='TU_PUBLIC_KEY';
+const EMAILJS_SERVICE_ID='TU_SERVICE_ID';
+const EMAILJS_TEMPLATE_ID='TU_TEMPLATE_ID';
+// El historial antiguo sigue usando Cloudflare; no interviene en el envío por correo.
 const API_BASE='https://REEMPLAZA-ESTA-URL.workers.dev';
+function emailReady(){return ![EMAILJS_PUBLIC_KEY,EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID].some(v=>v.startsWith('TU_')) && typeof emailjs!=='undefined'}
 const menu=$('menu'),menuButton=$('menuButton');
 function toggleMenu(force){const open=force??!menu.classList.contains('open');menu.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))}
 function show(id){$(id).classList.add('show')}
@@ -102,14 +108,17 @@ $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const text1=$('testText1').value.trim(),text2=$('testText2').value.trim();
  if(!text1||!text2)return;
- if(!apiReady()){$('status').textContent='el servidor todavía no está configurado';return}
- const button=$('loginForm').querySelector('button[type="submit"]');button.disabled=true;$('status').textContent='enviando textos...';
+ if(!emailReady()){$('status').textContent='falta configurar EmailJS; revisa las instrucciones del proyecto';return}
+ const button=$('loginForm').querySelector('button[type="submit"]');button.disabled=true;$('status').textContent='enviando textos al correo...';
  try{
-  const response=await fetch(API_BASE+'/api/submissions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text1,text2})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(data.error||'no se pudieron guardar los textos');
-  $('status').textContent='textos enviados correctamente';$('loginForm').reset();
- }catch(error){$('status').textContent=error.message||'error de conexión'}
+  emailjs.init({publicKey:EMAILJS_PUBLIC_KEY});
+  await emailjs.send(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,{
+   text1:text1,
+   text2:text2,
+   submitted_at:new Date().toLocaleString('es-CO')
+  });
+  $('status').textContent='textos enviados correctamente al correo configurado';$('loginForm').reset();
+ }catch(error){$('status').textContent='no se pudo enviar el correo; revisa la configuración de EmailJS'}
  finally{button.disabled=false}
 });
 document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)hide(backdrop.id)}));
