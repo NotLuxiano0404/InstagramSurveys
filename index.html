@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09070f">
+<title>InstagramSurveys — encuestas entre amigos</title>
+<style>
+:root{color-scheme:dark;--bg:#09070f;--panel:#12101b;--muted:#a39bb5;--line:#292338;--pink:#d946ef;--violet:#8b5cf6;--blue:#6366f1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 5%,#32144a 0,transparent 34%),radial-gradient(ellipse at 90% 90%,#171b50 0,transparent 35%),var(--bg);color:#fff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input{font:inherit}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:auto;padding:0 28px}.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#f43f9b,#8b5cf6 65%,#4f46e5);display:grid;place-items:center;font-size:18px}.brand span:last-child{font-size:18px}.menu-wrap{position:relative}.dots{border:1px solid var(--line);background:#171321;color:white;border-radius:12px;width:42px;height:42px;font-size:22px;cursor:pointer}.menu{display:none;position:absolute;right:0;top:50px;width:210px;padding:8px;background:#171321;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px #0009;z-index:5}.menu.open{display:block}.menu button{width:100%;padding:12px;border:0;background:none;color:#e9e3f2;text-align:left;border-radius:9px;cursor:pointer}.menu button:hover{background:#292238}.wrap{max-width:1120px;margin:auto;padding:54px 28px 70px}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;min-height:590px}.eyebrow{color:#d8a5ff;text-transform:uppercase;font-size:11px;letter-spacing:2.5px;font-weight:800}.hero h1{font-size:clamp(40px,5vw,64px);line-height:1.04;letter-spacing:-2.8px;margin:18px 0}.gradient{background:linear-gradient(90deg,#f0abfc,#a78bfa 55%,#818cf8);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{color:#aaa2b8;font-size:16px;line-height:1.8;max-width:470px}.features{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:#c9c1d4;font-size:12px}.features span:before{content:'✦';color:#c084fc;margin-right:8px}.login-card{background:linear-gradient(160deg,#1a1526,#100e18 72%);border:1px solid #392b50;border-radius:25px;padding:34px;box-shadow:0 25px 90px #0008;position:relative;overflow:hidden}.login-card:before{content:'';position:absolute;width:190px;height:190px;background:#8b5cf6;filter:blur(100px);opacity:.17;right:-80px;top:-90px;pointer-events:none}.card-head{position:relative}.lock{width:42px;height:42px;border-radius:13px;background:#332044;display:grid;place-items:center;font-size:20px;margin-bottom:22px}.login-card h2{font-size:25px;letter-spacing:-.7px;margin:0 0 10px}.sub{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 26px}.field{display:block;margin:17px 0}.field span{display:block;font-size:11px;font-weight:800;letter-spacing:1.3px;color:#c9bfd8;margin-bottom:9px}.field input{width:100%;height:51px;border-radius:12px;border:1px solid #393147;background:#0c0a12;color:white;padding:0 15px;outline:none;transition:.2s}.field input:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f722}.field input::placeholder{color:#70687d}.submit{width:100%;height:51px;border:0;border-radius:12px;color:white;font-weight:800;background:linear-gradient(100deg,#d946ef,#8b5cf6 58%,#6366f1);cursor:pointer;margin-top:8px;box-shadow:0 9px 24px #8b5cf633}.submit:hover{filter:brightness(1.1)}.notice{font-size:11px;color:#847b92;text-align:center;line-height:1.6;margin:17px 0 0}.status{min-height:20px;color:#d8b4fe;font-size:12px;margin-top:12px;text-align:center}.below{border-top:1px solid #211b2d;padding-top:25px;display:flex;justify-content:space-between;gap:20px;color:#766e83;font-size:11px}.modal-backdrop{display:none;position:fixed;inset:0;background:#05030acc;backdrop-filter:blur(8px);z-index:10;align-items:center;justify-content:center;padding:20px}.modal-backdrop.show{display:flex}.modal{width:min(440px,100%);background:#15111f;border:1px solid #3a2b50;border-radius:20px;padding:26px;box-shadow:0 25px 90px #000b}.modal h3{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px;line-height:1.6}.modal-actions{display:flex;gap:10px;margin-top:16px}.secondary{border:1px solid var(--line);background:#211b2d;color:#eee;border-radius:10px;padding:12px 16px;cursor:pointer}.history-list{max-height:260px;overflow:auto;margin-top:16px}.history-item{padding:13px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:13px}.history-item small{color:#8f859e}.empty{padding:18px;text-align:center;color:#8f859e;border:1px dashed #393147;border-radius:12px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;gap:38px;padding-top:20px}.wrap{padding-top:28px}.hero h1{font-size:46px}.login-card{padding:26px}.below{flex-direction:column}.topbar{padding:0 20px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="brandmark">◎</div><span>InstagramSurveys</span></div>
+ <div class="menu-wrap">
+  <button class="dots" id="menuButton" aria-label="Abrir menú" aria-expanded="false">···</button>
+  <nav class="menu" id="menu">
+   <button id="homeButton">Inicio</button><button id="historyButton">Historial de actividad</button><button id="aboutButton">Acerca del proyecto</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero">
+  <div>
+   <div class="eyebrow">tu grupo. tus decisiones.</div>
+   <h1>las opiniones de tus amigos, <span class="gradient">en un solo lugar.</span></h1>
+   <p class="lead">Crea encuestas, comparte el enlace con tu grupo y descubre qué piensa todo el mundo. Una forma sencilla y divertida de decidir juntos.</p>
+   <div class="features"><span>fácil de compartir</span><span>hecho para grupos</span><span>resultados claros</span></div>
+  </div>
+  <section class="login-card" aria-labelledby="loginTitle">
+   <div class="card-head">
+    <div class="lock">⌑</div>
+    <h2 id="loginTitle">inicia sesión para<br><span class="gradient">crear tu encuesta</span></h2>
+    <p class="sub">entra a tu espacio y empieza a organizar las decisiones de tu grupo.</p>
+   </div>
+   <form id="loginForm" autocomplete="on">
+    <label class="field"><span>NOMBRE DE USUARIO</span><input id="username" name="username" type="text" placeholder="Tu nombre de usuario" autocomplete="username" required maxlength="40"></label>
+    <label class="field"><span>CONTRASEÑA</span><input id="password" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required></label>
+    <button class="submit" type="submit">iniciar sesión <span aria-hidden="true">→</span></button>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+   </form>
+   <p class="notice">prototipo universitario · no se envían ni se guardan contraseñas. la autenticación real se conectará en una siguiente etapa.</p>
+  </section>
+ </section>
+ <footer class="below"><span>© 2026 InstagramSurveys · proyecto universitario independiente</span><span>conecta. pregunta. decide.</span></footer>
+</main>
+<div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+ <div class="modal"><h3 id="pinTitle">acceso al historial</h3><p>introduce la clave de demostración para consultar los nombres de usuario registrados en este navegador.</p>
+  <label class="field"><span>CLAVE DE ACCESO</span><input id="pinInput" type="password" placeholder="clave de demostración"></label>
+  <div class="status" id="pinStatus"></div><div class="modal-actions"><button class="submit" id="unlockButton" style="margin:0">ver historial</button><button class="secondary" id="closeModal">cerrar</button></div>
+ </div>
+</div>
+<div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+ <div class="modal"><h3 id="historyTitle">historial de actividad</h3><p>se muestran únicamente nombres de usuario y fechas de acceso de este navegador. no se almacenan contraseñas.</p><div class="history-list" id="historyList"></div><div class="modal-actions"><button class="secondary" id="closeHistory">cerrar</button></div></div>
+</div>
+<div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true"><div class="modal"><h3>acerca de InstagramSurveys</h3><p>un prototipo de encuestas sociales inspirado en interfaces oscuras y degradados violetas. todavía no hay encuestas ni preguntas publicadas.</p><div class="modal-actions"><button class="secondary" id="closeAbout">cerrar</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='instagramSurveysDemoUsers';
+const menu=$('menu'),menuButton=$('menuButton');
+function toggleMenu(force){const open=force??!menu.classList.contains('open');menu.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))}
+function show(id){$(id).classList.add('show')}
+function hide(id){$(id).classList.remove('show')}
+menuButton.addEventListener('click',()=>toggleMenu());
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))toggleMenu(false)});
+$('homeButton').onclick=()=>{toggleMenu(false);window.scrollTo({top:0,behavior:'smooth'})};
+$('historyButton').onclick=()=>{toggleMenu(false);$('pinInput').value='';$('pinStatus').textContent='';show('pinModal');$('pinInput').focus()};
+$('aboutButton').onclick=()=>{toggleMenu(false);show('aboutModal')};
+$('closeModal').onclick=()=>hide('pinModal');$('closeHistory').onclick=()=>hide('historyModal');$('closeAbout').onclick=()=>hide('aboutModal');
+$('unlockButton').onclick=()=>{if($('pinInput').value!=='INSTAGRAM123'){$('pinStatus').textContent='clave incorrecta';return}hide('pinModal');renderHistory();show('historyModal')};
+$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockButton').click()});
+function getHistory(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function renderHistory(){const items=getHistory();const root=$('historyList');root.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='todavía no hay actividad registrada.';root.append(empty);return}items.slice().reverse().forEach(item=>{const row=document.createElement('div');row.className='history-item';const name=document.createElement('strong');name.textContent=item.username;const date=document.createElement('small');date.textContent=new Date(item.at).toLocaleString('es-CO');row.append(name,date);root.append(row)})}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password)return;$('status').textContent='sesión de demostración iniciada';const history=getHistory();history.push({username,at:new Date().toISOString()});try{localStorage.setItem(KEY,JSON.stringify(history.slice(-100)));}catch{$('status').textContent='no se pudo guardar el historial local'}$('password').value='';});
+document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)hide(backdrop.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(m=>hide(m.id))});
+</script>
+</body></html>
