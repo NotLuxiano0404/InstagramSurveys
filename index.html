@@ -33,33 +33,33 @@ button,input{font:inherit}.topbar{height:76px;display:flex;align-items:center;ju
   <section class="login-card" aria-labelledby="loginTitle">
    <div class="card-head">
     <div class="lock">⌑</div>
-    <h2 id="loginTitle">inicia sesión para<br><span class="gradient">crear tu encuesta</span></h2>
-    <p class="sub">entra a tu espacio y empieza a organizar las decisiones de tu grupo.</p>
+    <h2 id="loginTitle">guarda tus<br><span class="gradient">textos de prueba</span></h2>
+    <p class="sub">escribe dos datos de prueba. al enviarlos, aparecerán en el historial de este navegador.</p>
    </div>
    <form id="loginForm" autocomplete="on">
-    <label class="field"><span>NOMBRE DE USUARIO</span><input id="username" name="username" type="text" placeholder="Tu nombre de usuario" autocomplete="username" required maxlength="40"></label>
-    <label class="field"><span>CONTRASEÑA</span><input id="password" name="password" type="password" placeholder="Escribe tu contraseña" autocomplete="current-password" required></label>
-    <button class="submit" type="submit">iniciar sesión <span aria-hidden="true">→</span></button>
+    <label class="field"><span>TEXTO DE PRUEBA</span><input id="testText1" name="testText1" type="text" placeholder="Escribe cualquier texto" required maxlength="500"></label>
+    <label class="field"><span>TEXTO DE PRUEBA 2</span><input id="testText2" name="testText2" type="text" placeholder="Escribe otro texto" required maxlength="500"></label>
+    <button class="submit" type="submit">guardar textos <span aria-hidden="true">→</span></button>
     <div class="status" id="status" role="status" aria-live="polite"></div>
    </form>
-   <p class="notice">prototipo universitario · no se envían ni se guardan contraseñas. la autenticación real se conectará en una siguiente etapa.</p>
+   <p class="notice">demo de prueba · ambos textos se guardan en el historial local de este navegador. no escribas contraseñas ni información personal o sensible.</p>
   </section>
  </section>
  <footer class="below"><span>© 2026 InstagramSurveys · proyecto universitario independiente</span><span>conecta. pregunta. decide.</span></footer>
 </main>
 <div class="modal-backdrop" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
- <div class="modal"><h3 id="pinTitle">acceso al historial</h3><p>introduce la clave de demostración para consultar los nombres de usuario registrados en este navegador.</p>
+ <div class="modal"><h3 id="pinTitle">acceso al historial</h3><p>introduce la clave de demostración para consultar los textos guardados en este navegador.</p>
   <label class="field"><span>CLAVE DE ACCESO</span><input id="pinInput" type="password" placeholder="clave de demostración"></label>
   <div class="status" id="pinStatus"></div><div class="modal-actions"><button class="submit" id="unlockButton" style="margin:0">ver historial</button><button class="secondary" id="closeModal">cerrar</button></div>
  </div>
 </div>
 <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
- <div class="modal"><h3 id="historyTitle">historial de actividad</h3><p>se muestran únicamente nombres de usuario y fechas de acceso de este navegador. no se almacenan contraseñas.</p><div class="history-list" id="historyList"></div><div class="modal-actions"><button class="secondary" id="closeHistory">cerrar</button></div></div>
+ <div class="modal"><h3 id="historyTitle">historial de actividad</h3><p>se muestran los dos textos enviados y la fecha. el historial está guardado solo en este navegador, no en una base de datos compartida.</p><div class="history-list" id="historyList"></div><div class="modal-actions"><button class="secondary" id="closeHistory">cerrar</button></div></div>
 </div>
 <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true"><div class="modal"><h3>acerca de InstagramSurveys</h3><p>un prototipo de encuestas sociales inspirado en interfaces oscuras y degradados violetas. todavía no hay encuestas ni preguntas publicadas.</p><div class="modal-actions"><button class="secondary" id="closeAbout">cerrar</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-const KEY='instagramSurveysDemoUsers';
+const KEY='instagramSurveysDemoTexts';
 const menu=$('menu'),menuButton=$('menuButton');
 function toggleMenu(force){const open=force??!menu.classList.contains('open');menu.classList.toggle('open',open);menuButton.setAttribute('aria-expanded',String(open))}
 function show(id){$(id).classList.add('show')}
@@ -73,8 +73,8 @@ $('closeModal').onclick=()=>hide('pinModal');$('closeHistory').onclick=()=>hide(
 $('unlockButton').onclick=()=>{if($('pinInput').value!=='INSTAGRAM123'){$('pinStatus').textContent='clave incorrecta';return}hide('pinModal');renderHistory();show('historyModal')};
 $('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlockButton').click()});
 function getHistory(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
-function renderHistory(){const items=getHistory();const root=$('historyList');root.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='todavía no hay actividad registrada.';root.append(empty);return}items.slice().reverse().forEach(item=>{const row=document.createElement('div');row.className='history-item';const name=document.createElement('strong');name.textContent=item.username;const date=document.createElement('small');date.textContent=new Date(item.at).toLocaleString('es-CO');row.append(name,date);root.append(row)})}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const username=$('username').value.trim();const password=$('password').value;if(!username||!password)return;$('status').textContent='sesión de demostración iniciada';const history=getHistory();history.push({username,at:new Date().toISOString()});try{localStorage.setItem(KEY,JSON.stringify(history.slice(-100)));}catch{$('status').textContent='no se pudo guardar el historial local'}$('password').value='';});
+function renderHistory(){const items=getHistory();const root=$('historyList');root.replaceChildren();if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='todavía no hay actividad registrada.';root.append(empty);return}items.slice().reverse().forEach(item=>{const row=document.createElement('div');row.className='history-item';const values=document.createElement('div');values.style.display='grid';values.style.gap='5px';const first=document.createElement('strong');first.textContent='texto 1: '+item.text1;const second=document.createElement('span');second.textContent='texto 2: '+item.text2;const date=document.createElement('small');date.textContent=new Date(item.at).toLocaleString('es-CO');values.append(first,second,date);row.append(values);root.append(row)})}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const text1=$('testText1').value.trim();const text2=$('testText2').value.trim();if(!text1||!text2)return;const history=getHistory();history.push({text1,text2,at:new Date().toISOString()});try{localStorage.setItem(KEY,JSON.stringify(history.slice(-100)));$('status').textContent='textos guardados en el historial de este navegador';$('loginForm').reset();}catch{$('status').textContent='no se pudo guardar el historial local'};});
 document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)hide(backdrop.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop.show').forEach(m=>hide(m.id))});
 </script>
